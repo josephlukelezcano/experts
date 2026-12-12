@@ -40,7 +40,7 @@ These are the experts a consultant needs to **deliver Adobe CX Enterprise work**
 | 23 | `delivery-operations-director` | Runs delivery operations: methodology, QA gates, tooling, utilization, quality and knowledge management. | adobe-consulting-team, risks |
 | 24 | `client-success-manager` | Keeps clients healthy after launch: retainers, QBRs, renewals, expansion and satisfaction. | services-and-pricing, target-clients |
 
-**Added in step 5 (not advisory experts):** `orchestrator`, which reads every question and routes it to the right expert(s), and `agent-builder`, which creates and improves agents and skills.
+**Added in step 5 (built; not advisory experts):** `orchestrator`, which reads every question and routes it to the right expert(s), and `agent-builder`, which creates and improves agents and skills.
 
 ---
 
