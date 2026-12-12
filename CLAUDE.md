@@ -17,7 +17,7 @@ This repo is an **Adobe CX Enterprise (formerly Experience Cloud) consulting fir
 - **Run a skill yourself:** `/sow-and-estimate`, `/risk-register`, `/experiment-design`, etc. Agents also have their skills preloaded.
 - **Change the team:** `@agent-builder add a Marketo Engage expert` or `@agent-builder improve the pricing skill`.
 - `/agents` lists every agent.
-- **Website:** `web/` is a React chat app (Netlify) for talking to any expert or the whole team. See `web/README.md`.
+- **Website:** `web/` is a React chat app (Cloudflare Pages; Netlify also works) for talking to any expert or the whole team. See `web/README.md`.
 
 ## Knowledge base (agents read these before answering)
 - `docs/README.md`: index of all research.

@@ -1,5 +1,7 @@
 node_modules
 dist
 src/agents.public.json
-netlify/functions/_data/
+server/_data/
 .netlify
+.dev.vars
+.wrangler

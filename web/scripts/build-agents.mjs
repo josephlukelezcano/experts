@@ -1,6 +1,6 @@
 // Reads the agent team from this repo at build time and writes:
 //   src/agents.public.json               -> names, roles, models for the browser (no prompts)
-//   netlify/functions/_data/agents.json  -> full system prompts for the server function only
+//   server/_data/agents.json             -> full system prompts for the server function only
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -104,7 +104,7 @@ const agents = agentFiles.map((f) => {
 
 const pub = agents.map(({ system, ...rest }) => rest);
 fs.writeFileSync(path.join(here, "..", "src", "agents.public.json"), JSON.stringify(pub, null, 2));
-const dataDir = path.join(here, "..", "netlify", "functions", "_data");
+const dataDir = path.join(here, "..", "server", "_data");
 fs.mkdirSync(dataDir, { recursive: true });
 fs.writeFileSync(path.join(dataDir, "agents.json"), JSON.stringify(agents));
 
