@@ -115,14 +115,22 @@ export default function App() {
   const [askPw, setAskPw] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const endRef = useRef(null);
+  const listRef = useRef(null);
+  const stick = useRef(true); // follow new text only while the reader is at the bottom
 
   const isTeam = current === TEAM_ID;
   const agent = isTeam ? byId.orchestrator : byId[current];
   const messages = threads[current] || [];
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth" });
+    const el = listRef.current;
+    if (el && stick.current) el.scrollTop = el.scrollHeight;
   }, [messages]);
+
+  function onScroll() {
+    const el = listRef.current;
+    if (el) stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80;
+  }
 
   const groups = useMemo(() => {
     const q = filter.toLowerCase();
@@ -180,6 +188,7 @@ export default function App() {
     if (!text || busy) return;
     setInput("");
     setBusy(true);
+    stick.current = true;
     const id = current;
     const prior = (threads[id] || []).filter((m) => !m.team && !m.error);
     update(id, (m) => [...m, { role: "user", content: text }]);
@@ -200,6 +209,7 @@ export default function App() {
   }
 
   function choose(id) {
+    stick.current = true;
     setCurrent(id);
     setMenuOpen(false);
   }
@@ -260,7 +270,7 @@ export default function App() {
           </div>
         </header>
 
-        <div className="messages">
+        <div className="messages" ref={listRef} onScroll={onScroll}>
           {messages.length === 0 && (
             <div className="empty">
               <p>{isTeam ? "Ask anything about Adobe projects or running the firm." : agent.description}</p>
