@@ -24,3 +24,7 @@ Research for an AI expert team that advises on **running a US consulting firm th
 |---|---|
 | [adobe-platform-snapshot.md](./adobe-platform-snapshot.md) | Current state of every Adobe product, 2026 changes, deprecations |
 | [adobe-consulting-team.md](./adobe-consulting-team.md) | Roles, team sizing, engagement pods |
+
+## Using the team
+- [`agent-brains.md`](agent-brains.md): every agent's name, personality and model (brain), and why.
+- [`how-to-talk-to-your-experts.md`](how-to-talk-to-your-experts.md): how to ask one expert, several experts, or the whole team, with example prompts.
