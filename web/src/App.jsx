@@ -2,6 +2,9 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import AGENTS from "./agents.public.json";
+import { demoPost } from "./demo.js";
+
+const DEMO = import.meta.env.VITE_DEMO === "1";
 
 const TEAM_ID = "__team__";
 const GROUP_ORDER = ["Coordinators", "Adobe experts", "Business experts"];
@@ -25,6 +28,7 @@ const setPassword = (v) => {
 class NeedPassword extends Error {}
 
 async function post(body) {
+  if (DEMO) return demoPost(body);
   const res = await fetch("/api/chat", {
     method: "POST",
     headers: { "content-type": "application/json", "x-app-password": getPassword() },
@@ -215,6 +219,7 @@ export default function App() {
         <div className="brand">
           <div className="brand-title">Adobe Experts</div>
           <div className="muted small">{AGENTS.length} AI consultants</div>
+          {DEMO && <div className="demo-flag">Demo mode: sample answers</div>}
         </div>
         <button className={`team-btn ${isTeam ? "active" : ""}`} onClick={() => choose(TEAM_ID)}>
           <Avatar team /> <span><b>Ask the whole team</b><br /><span className="small">Morgan routes it to the right experts</span></span>
