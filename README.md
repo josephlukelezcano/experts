@@ -14,3 +14,4 @@ Open this repo in Claude Code, then either:
 - run a session as one agent: `claude --agent adobe-solution-architect`
 
 Deliverables are written to `deliverables/<client-or-topic>/`.
+
