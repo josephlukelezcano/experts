@@ -17,6 +17,7 @@ Research for an AI expert team that advises on **running a US consulting firm th
 | [contracts-and-liability.md](./contracts-and-liability.md) | MSA, SOW, DPA, CCPA service-provider terms, insurance, IP |
 | [marketing-and-lead-generation.md](./marketing-and-lead-generation.md) | Channels, Adobe co-sell, LinkedIn, content, lead magnets |
 | [risks.md](./risks.md) | Top 12 risks with mitigations and warning indicators |
+| [expert-roster.md](./expert-roster.md) | The 24 experts, their jobs, and the 25 shared skills |
 
 ## Product and team reference (created earlier)
 | File | Topic |
